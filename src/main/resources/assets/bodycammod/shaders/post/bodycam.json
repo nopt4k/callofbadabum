@@ -11,25 +11,25 @@
         {
           "name": "Distortion",
           "values": [
-            0.22
+            0.18
           ]
         },
         {
           "name": "Chromatic",
           "values": [
-            0.0032
+            0.0028
           ]
         },
         {
           "name": "GrainAmount",
           "values": [
-            0.045
+            0.038
           ]
         },
         {
           "name": "Vignette",
           "values": [
-            0.42
+            0.36
           ]
         }
       ]

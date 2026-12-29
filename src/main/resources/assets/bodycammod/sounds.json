@@ -1,0 +1,146 @@
+{
+  "hit_flesh": {
+    "subtitle": "subtitles.bodycammod.hit_flesh",
+    "sounds": [
+      "bodycammod:hit_flesh_1",
+      "bodycammod:hit_flesh_2",
+      "bodycammod:hit_flesh_3"
+    ]
+  },
+  "hit_headshot": {
+    "subtitle": "subtitles.bodycammod.hit_headshot",
+    "sounds": [
+      "bodycammod:hit_headshot_1",
+      "bodycammod:hit_headshot_2"
+    ]
+  },
+  "hit_throat": {
+    "subtitle": "subtitles.bodycammod.hit_throat",
+    "sounds": [
+      "bodycammod:hit_throat_1",
+      "bodycammod:hit_throat_2"
+    ]
+  },
+  "hit_bone_shatter": {
+    "subtitle": "subtitles.bodycammod.hit_bone_shatter",
+    "sounds": [
+      "bodycammod:hit_bone_shatter_1",
+      "bodycammod:hit_bone_shatter_2"
+    ]
+  },
+  "npc_pain_light": {
+    "subtitle": "subtitles.bodycammod.npc_pain",
+    "sounds": [
+      "bodycammod:npc_pain_light_1",
+      "bodycammod:npc_pain_light_2"
+    ]
+  },
+  "npc_pain_heavy": {
+    "subtitle": "subtitles.bodycammod.npc_pain",
+    "sounds": [
+      "bodycammod:npc_pain_heavy_1",
+      "bodycammod:npc_pain_heavy_2"
+    ]
+  },
+  "knife_swing": {
+    "subtitle": "subtitles.bodycammod.knife_swing",
+    "sounds": [
+      "bodycammod:knife_swing_1",
+      "bodycammod:knife_swing_2"
+    ]
+  },
+  "knife_stab_flesh": {
+    "subtitle": "subtitles.bodycammod.knife_stab",
+    "sounds": [
+      "bodycammod:knife_stab_flesh"
+    ]
+  },
+  "knife_stab_throat": {
+    "subtitle": "subtitles.bodycammod.knife_stab_throat",
+    "sounds": [
+      "bodycammod:knife_stab_throat"
+    ]
+  },
+  "knife_inspect": {
+    "subtitle": "subtitles.bodycammod.knife_inspect",
+    "sounds": [
+      "bodycammod:knife_inspect"
+    ]
+  },
+  "gun_inspect_check": {
+    "subtitle": "subtitles.bodycammod.gun_inspect",
+    "sounds": [
+      "bodycammod:gun_inspect_check"
+    ]
+  },
+  "att_equip_optic": {
+    "subtitle": "subtitles.bodycammod.att_equip",
+    "sounds": [
+      "bodycammod:att_equip_optic"
+    ]
+  },
+  "att_equip_muzzle": {
+    "subtitle": "subtitles.bodycammod.att_equip",
+    "sounds": [
+      "bodycammod:att_equip_muzzle"
+    ]
+  },
+  "att_equip_grip": {
+    "subtitle": "subtitles.bodycammod.att_equip",
+    "sounds": [
+      "bodycammod:att_equip_grip"
+    ]
+  },
+  "att_detach": {
+    "subtitle": "subtitles.bodycammod.att_detach",
+    "sounds": [
+      "bodycammod:att_detach"
+    ]
+  },
+  "ragdoll_thud": {
+    "subtitle": "subtitles.bodycammod.ragdoll_thud",
+    "sounds": [
+      "bodycammod:ragdoll_thud_1",
+      "bodycammod:ragdoll_thud_2"
+    ]
+  },
+  "grenade_pin": {
+    "subtitle": "subtitles.bodycammod.grenade_pin",
+    "sounds": [
+      "bodycammod:grenade_pin"
+    ]
+  },
+  "grenade_bounce": {
+    "subtitle": "subtitles.bodycammod.grenade_bounce",
+    "sounds": [
+      "bodycammod:grenade_bounce_1",
+      "bodycammod:grenade_bounce_2"
+    ]
+  },
+  "grenade_explode": {
+    "subtitle": "subtitles.bodycammod.grenade_explode",
+    "sounds": [
+      "bodycammod:grenade_explode_1",
+      "bodycammod:grenade_explode_2"
+    ]
+  },
+  "flashbang_bang": {
+    "subtitle": "subtitles.bodycammod.flashbang_bang",
+    "sounds": [
+      "bodycammod:flashbang_bang"
+    ]
+  },
+  "smoke_hiss": {
+    "subtitle": "subtitles.bodycammod.smoke_hiss",
+    "sounds": [
+      "bodycammod:smoke_hiss"
+    ]
+  },
+  "dismember_rip": {
+    "subtitle": "subtitles.bodycammod.dismember_rip",
+    "sounds": [
+      "bodycammod:dismember_rip_1",
+      "bodycammod:dismember_rip_2"
+    ]
+  }
+}

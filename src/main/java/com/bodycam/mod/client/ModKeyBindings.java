@@ -27,6 +27,15 @@ public class ModKeyBindings {
     public static final KeyMapping TACTICAL_PING = new KeyMapping(
             "key.bodycammod.ping", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, "key.categories.bodycammod");
 
+    public static final KeyMapping TACTICAL_LIGHT = new KeyMapping(
+            "key.bodycammod.tactical_light", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_L, "key.categories.bodycammod");
+
+    public static final KeyMapping INSPECT_WEAPON = new KeyMapping(
+            "key.bodycammod.inspect", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, "key.categories.bodycammod");
+
+    public static final KeyMapping CUSTOMIZE_WEAPON = new KeyMapping(
+            "key.bodycammod.customize", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.bodycammod");
+
     @SubscribeEvent
     public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
         event.register(RELOAD);
@@ -34,5 +43,8 @@ public class ModKeyBindings {
         event.register(LEAN_LEFT);
         event.register(LEAN_RIGHT);
         event.register(TACTICAL_PING);
+        event.register(TACTICAL_LIGHT);
+        event.register(INSPECT_WEAPON);
+        event.register(CUSTOMIZE_WEAPON);
     }
 }

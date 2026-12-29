@@ -4,4 +4,4 @@ pluginManagement {
         maven { url = 'https://maven.minecraftforge.net/' }
     }
 }
-rootProject.name = 'bodycam-arsenal-mod'
+rootProject.name = 'bodycam-tactical-coop'

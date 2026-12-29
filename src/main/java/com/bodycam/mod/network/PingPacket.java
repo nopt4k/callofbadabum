@@ -36,7 +36,7 @@ public record PingPacket() {
 
             Vec3 eye = player.getEyePosition();
             Vec3 look = player.getLookAngle();
-            double range = 100.0;
+            double range = 110.0;
             Vec3 end = eye.add(look.scale(range));
 
             HitResult blockHit = level.clip(new ClipContext(
@@ -57,7 +57,7 @@ public record PingPacket() {
                 isContact = !(living instanceof ServerPlayer);
                 label = isContact ? ("CONTACT: " + living.getName().getString()) : living.getName().getString();
                 if (isContact) {
-                    living.addEffect(new MobEffectInstance(MobEffects.GLOWING, 70, 0, false, false));
+                    living.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0, false, false));
                 }
             }
 

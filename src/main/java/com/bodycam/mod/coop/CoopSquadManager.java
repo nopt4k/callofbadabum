@@ -3,6 +3,7 @@ package com.bodycam.mod.coop;
 import com.bodycam.mod.BodycamMod;
 import com.bodycam.mod.entity.RpgRocketEntity;
 import com.bodycam.mod.item.MedkitItem;
+import com.bodycam.mod.wounds.ServerWoundManager;
 import com.bodycam.mod.network.ModNetwork;
 import com.bodycam.mod.network.SquadSyncPacket;
 import net.minecraft.network.chat.Component;
@@ -33,7 +34,7 @@ import java.util.UUID;
 @Mod.EventBusSubscriber(modid = BodycamMod.MOD_ID)
 public class CoopSquadManager {
 
-    public static final int BLEEDOUT_TICKS = 900; // 45 seconds for squadmates to revive
+    public static final int BLEEDOUT_TICKS = 900; // 45 seconds
     private static boolean friendlyFireEnabled = false;
     private static boolean downedSystemEnabled = true;
 
@@ -76,9 +77,10 @@ public class CoopSquadManager {
         if (event.getEntity() instanceof ServerPlayer sp) {
             String cs = getCallsign(sp.getUUID());
             sp.sendSystemMessage(Component.literal(
-                    "§a[BODYCAM CO-OP] §fПозывной назначен: §e" + cs +
-                    " §7| Огонь по своим: " + (friendlyFireEnabled ? "§cВКЛ" : "§aВЫКЛ") +
-                    " §7| V — метка, R — перезарядка, /bodycam arsenal all — выдать весь арсенал всем"));
+                    "§a[BODYCAM 2.0] §fПозывной: §e" + cs +
+                    " §7| Все пушки в креативе (вкладка §fБой§7 / §fBodycam§7) или §e/bodycam arsenal"));
+            sp.sendSystemMessage(Component.literal(
+                    "§7Управление: §fЛКМ§7-огонь, §fПКМ§7-прицел, §fR§7-перезарядка, §fL§7-лазер/фонарь, §fH§7-осмотр, §fV§7-метка, §fZ/C§7-наклон, §fB§7-камера"));
         }
     }
 
@@ -96,7 +98,7 @@ public class CoopSquadManager {
     public static void onLivingHurt(LivingHurtEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer victim)) return;
 
-        // 1. Friendly Fire Protection for 4+ Co-op Players (Bullets, Shotguns, RPG-7!)
+        // 1. Friendly Fire Protection for 4+ Co-op Players
         if (!friendlyFireEnabled) {
             Entity attacker = event.getSource().getEntity();
             Entity direct = event.getSource().getDirectEntity();
@@ -109,10 +111,9 @@ public class CoopSquadManager {
             }
         }
 
-        // 2. Tactical Co-op Downed State (only triggers if at least 1 other teammate is alive!)
+        // 2. Co-op Downed State (only triggers if another squadmate is alive!)
         if (downedSystemEnabled && !victim.isCreative() && !victim.isSpectator()) {
             if (isDowned(victim.getUUID())) {
-                // Downed player takes greatly reduced bleed damage so mobs don't insta-finish them
                 event.setAmount(event.getAmount() * 0.2f);
                 return;
             }
@@ -163,6 +164,7 @@ public class CoopSquadManager {
         target.removeEffect(MobEffects.GLOWING);
         target.removeEffect(MobEffects.POISON);
         target.removeEffect(MobEffects.WITHER);
+        if (heavy) { ServerWoundManager.clearAllWounds(target); } else { ServerWoundManager.healWounds(target, 4, true); }
 
         if (wasDowned) {
             target.setHealth(Math.min(target.getMaxHealth(), Math.max(8.0f, healAmount)));
@@ -204,9 +206,8 @@ public class CoopSquadManager {
         ItemStack stack = medic.getMainHandItem();
         boolean targetDowned = isDowned(target.getUUID());
 
-        // Case 1: Using a 3D Medkit directly on a teammate (heals or revives!)
         if (stack.getItem() instanceof MedkitItem medkit) {
-            if (targetDowned || target.getHealth() < target.getMaxHealth()) {
+            if (targetDowned || target.getHealth() < target.getMaxHealth() || !ServerWoundManager.getWounds(target).isEmpty()) {
                 reviveOrHealTeammate(medic, target, medkit.getHealAmount(), medkit.isHeavyKit());
                 if (!medic.getAbilities().instabuild) {
                     stack.shrink(1);
@@ -216,7 +217,6 @@ public class CoopSquadManager {
             return;
         }
 
-        // Case 2: Field revive without medkit (Shift + Right-Click on a downed teammate)
         if (targetDowned && medic.isShiftKeyDown()) {
             reviveOrHealTeammate(medic, target, 8.0f, false);
             event.setCanceled(true);
@@ -232,7 +232,6 @@ public class CoopSquadManager {
         List<ServerPlayer> players = server.getPlayerList().getPlayers();
         if (players.isEmpty()) return;
 
-        // Tick downed timers
         List<UUID> expired = new ArrayList<>();
         for (Map.Entry<UUID, Integer> entry : DOWNED_TIMERS.entrySet()) {
             ServerPlayer sp = server.getPlayerList().getPlayer(entry.getKey());
@@ -258,7 +257,6 @@ public class CoopSquadManager {
             DOWNED_TIMERS.remove(id);
         }
 
-        // Sync Squad HUD Telemetry to all 4+ clients every 10 ticks (0.5 sec)
         syncTickCounter++;
         if (syncTickCounter >= 10) {
             syncTickCounter = 0;

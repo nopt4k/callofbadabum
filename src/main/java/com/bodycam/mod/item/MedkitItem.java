@@ -1,8 +1,9 @@
 package com.bodycam.mod.item;
 
-import com.bodycam.mod.BodycamMod;
+import com.bodycam.mod.client.renderer.BodycamMedkitRenderer;
+import com.bodycam.mod.wounds.ServerWoundManager;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -23,8 +24,6 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoItemRenderer;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.function.Consumer;
@@ -58,6 +57,12 @@ public class MedkitItem extends Item implements GeoItem {
         return heavyKit;
     }
 
+    public void tryInspectServer(ServerLevel level, Player player, ItemStack stack) {
+        triggerAnim(player, GeoItem.getOrAssignId(stack, level), "med_controller", "inspect");
+        level.playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER,
+                SoundSource.PLAYERS, 0.65f, 1.25f);
+    }
+
     @Override
     public int getUseDuration(ItemStack stack) {
         return useTicks;
@@ -71,7 +76,7 @@ public class MedkitItem extends Item implements GeoItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (player.getHealth() >= player.getMaxHealth() && !heavyKit) {
+        if (player.getHealth() >= player.getMaxHealth() && ServerWoundManager.getWounds(player).isEmpty() && !heavyKit) {
             return InteractionResultHolder.fail(stack);
         }
         player.startUsingItem(hand);
@@ -90,11 +95,20 @@ public class MedkitItem extends Item implements GeoItem {
             entity.removeEffect(MobEffects.POISON);
             entity.removeEffect(MobEffects.WITHER);
             if (heavyKit) {
+                ServerWoundManager.clearAllWounds(entity);
+            } else {
+                ServerWoundManager.healWounds(entity, 3, true);
+            }
+            if (heavyKit) {
                 entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0));
                 entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 300, 0));
             }
+            if (level instanceof ServerLevel sl) {
+                sl.sendParticles(ParticleTypes.HEART, entity.getX(), entity.getY() + 1.4, entity.getZ(),
+                        heavyKit ? 8 : 4, 0.35, 0.3, 0.35, 0.05);
+            }
             level.playSound(null, entity.blockPosition(), SoundEvents.PLAYER_LEVELUP,
-                    SoundSource.PLAYERS, 0.45f, 1.6f);
+                    SoundSource.PLAYERS, 0.5f, 1.6f);
             if (!(entity instanceof Player p && p.getAbilities().instabuild)) {
                 stack.shrink(1);
             }
@@ -106,7 +120,8 @@ public class MedkitItem extends Item implements GeoItem {
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "med_controller", 2,
                 state -> state.setAndContinue(RawAnimation.begin().thenLoop("idle")))
-                .triggerableAnim("heal", RawAnimation.begin().thenPlay("heal")));
+                .triggerableAnim("heal", RawAnimation.begin().thenPlay("heal"))
+                .triggerableAnim("inspect", RawAnimation.begin().thenPlay("inspect")));
     }
 
     @Override
@@ -117,27 +132,12 @@ public class MedkitItem extends Item implements GeoItem {
     @Override
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
         consumer.accept(new IClientItemExtensions() {
-            private GeoItemRenderer<MedkitItem> renderer;
+            private BodycamMedkitRenderer renderer;
 
             @Override
             public BlockEntityWithoutLevelRenderer getCustomRenderer() {
                 if (this.renderer == null) {
-                    this.renderer = new GeoItemRenderer<>(new GeoModel<>() {
-                        @Override
-                        public ResourceLocation getModelResource(MedkitItem item) {
-                            return new ResourceLocation(BodycamMod.MOD_ID, "geo/item/" + item.getModelName() + ".geo.json");
-                        }
-
-                        @Override
-                        public ResourceLocation getTextureResource(MedkitItem item) {
-                            return new ResourceLocation(BodycamMod.MOD_ID, "textures/item/" + item.getModelName() + ".png");
-                        }
-
-                        @Override
-                        public ResourceLocation getAnimationResource(MedkitItem item) {
-                            return new ResourceLocation(BodycamMod.MOD_ID, "animations/item/" + item.getModelName() + ".animation.json");
-                        }
-                    });
+                    this.renderer = new BodycamMedkitRenderer();
                 }
                 return this.renderer;
             }

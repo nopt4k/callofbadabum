@@ -1,4 +1,4 @@
-name: Build Bodycam Co-op Mod (Forge 1.20.1)
+name: Build Bodycam Tactical Co-op Mod 7.0 (Forge 1.20.1)
 
 on:
   push:
@@ -23,6 +23,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Ensure ffmpeg & Generate Realistic Ogg Vorbis Combat Sounds
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          python3 scripts/generate_sounds.py
+
       - name: Setup Gradle 8.1.1 (Forge 1.20.1 compatible)
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -31,10 +38,43 @@ jobs:
       - name: Build & Reobfuscate Mod JAR
         run: gradle build --no-daemon --stacktrace
 
+      - name: Verify Compiled JAR (3D Models + Shaders + Custom OGG Sounds)
+        run: |
+          JAR_FILE=$(ls build/libs/bodycam-tactical-coop-1.20.1-*.jar | head -n 1)
+          echo "Built JAR: $JAR_FILE"
+          jar tf "$JAR_FILE" | grep -q "META-INF/mods.toml"
+          jar tf "$JAR_FILE" | grep -q "com/bodycam/mod/BodycamMod.class"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/geo/item/tactical_knife.geo.json"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/geo/item/tester_deployer.geo.json"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/geo/entity/ballistic_tester.geo.json"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/sounds/hit_flesh_1.ogg"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/sounds/hit_bone_shatter_1.ogg"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/sounds/hit_throat_1.ogg"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/sounds/knife_inspect.ogg"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/sounds/att_equip_muzzle.ogg"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/sounds/ragdoll_thud_1.ogg"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/geo/item/acog_scope.geo.json"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/geo/item/frag_grenade.geo.json"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/geo/entity/thrown_grenade.geo.json"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/sounds/grenade_explode_1.ogg"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/sounds/dismember_rip_1.ogg"
+          jar tf "$JAR_FILE" | grep -q "com/bodycam/mod/entity/TacticalEnemyEntity.class"
+          jar tf "$JAR_FILE" | grep -q "com/bodycam/mod/coop/MissionManager.class"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/geo/entity/tactical_enemy.geo.json"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/animations/entity/tactical_enemy.animation.json"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/textures/entity/enemy_assault.png"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/textures/entity/enemy_medic.png"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/textures/entity/enemy_shotgun.png"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/textures/entity/enemy_rpg.png"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/textures/decal/wound_cavity_3d.png"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/textures/decal/wound_flesh_rim_3d.png"
+          jar tf "$JAR_FILE" | grep -q "assets/bodycammod/textures/decal/wound_blood_drip_3d.png"
+          echo "ALL 3D, AI, MISSION & AUDIO CHECKS PASSED!"
+
       - name: Upload Compiled Mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: bodycam-coop-mod-1.20.1-jar
+          name: bodycam-tactical-coop-7.0.0-jar
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
@@ -44,4 +84,4 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: build/libs/bodycammod-*.jar
+          files: build/libs/bodycam-tactical-coop-*.jar

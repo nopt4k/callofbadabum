@@ -4,19 +4,23 @@ license="MIT"
 
 [[mods]]
 modId="bodycammod"
-version="1.1.0"
+version="7.0.0"
 displayName="Bodycam Tactical Co-op Arsenal"
 description='''
-4+ Player Tactical Co-op Bodycam mod for Forge 1.20.1 + GeckoLib 4.
-Includes realistic fisheye Bodycam camera, lagging 3D tactical arms,
-10 detailed 3D firearms + 3D RPG-7 rocket, 2 animated 3D medkits,
-live Squad HUD, Friendly-Fire protection, Downed & Revive system, and Tactical Pings.
+4+ Player Co-op Bodycam mod for Forge 1.20.1 + GeckoLib 4 (no forced roles).
+Features: Realistic fisheye Bodycam camera + HUD lens fallback, lagging 3D tactical arms,
+10 detailed 3D firearms + 3D RPG-7 rocket + 2 animated 3D medkits,
+muzzle flash bloom, ejecting shell casings, high-velocity tracers, glass shattering,
+material impact debris, hitmarkers & killfeed, laser/flashlight (L), inspect (H),
+Squad Link HUD, Friendly-Fire protection, Downed/Revive, Tactical Pings (V),
+100% volumetric 3D bullet wounds, 4 intelligent cover-using Tactical Enemy classes
+(Assault, Field Medic, Breacher Shotgun, RPG-7), and Operation Black Perimeter mission.
 '''
 
 [[dependencies.bodycammod]]
     modId="forge"
     mandatory=true
-    versionRange="[47.2.0,)"
+    versionRange="[47,)"
     ordering="NONE"
     side="BOTH"
 
@@ -30,6 +34,6 @@ live Squad HUD, Friendly-Fire protection, Downed & Revive system, and Tactical P
 [[dependencies.bodycammod]]
     modId="geckolib"
     mandatory=true
-    versionRange="[4.4,)"
+    versionRange="[4.2,)"
     ordering="AFTER"
     side="BOTH"

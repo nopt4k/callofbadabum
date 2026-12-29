@@ -1,0 +1,40 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "spin": {
+      "loop": true,
+      "animation_length": 0.6,
+      "bones": {
+        "grenade": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": [
+              360,
+              180,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "rest": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "grenade": {
+          "rotation": {
+            "0.0": [
+              82,
+              0,
+              18
+            ]
+          }
+        }
+      }
+    }
+  }
+}
