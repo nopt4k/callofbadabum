@@ -66,7 +66,7 @@ public class WeaponAttachmentItem extends Item implements GeoItem {
             @Override
             public BlockEntityWithoutLevelRenderer getCustomRenderer() {
                 if (this.renderer == null) {
-                    this.renderer = new GeoItemRenderer<>(new GeoModel<>() {
+                   this.renderer = new GeoItemRenderer<>(new GeoModel<WeaponAttachmentItem>() {
                         @Override
                         public ResourceLocation getModelResource(WeaponAttachmentItem item) {
                             return new ResourceLocation(BodycamMod.MOD_ID, "geo/item/" + item.getModelName() + ".geo.json");
