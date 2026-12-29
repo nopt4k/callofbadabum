@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="bodycammod"
+version="1.1.0"
+displayName="Bodycam Tactical Co-op Arsenal"
+description='''
+4+ Player Tactical Co-op Bodycam mod for Forge 1.20.1 + GeckoLib 4.
+Includes realistic fisheye Bodycam camera, lagging 3D tactical arms,
+10 detailed 3D firearms + 3D RPG-7 rocket, 2 animated 3D medkits,
+live Squad HUD, Friendly-Fire protection, Downed & Revive system, and Tactical Pings.
+'''
+
+[[dependencies.bodycammod]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47.2.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bodycammod]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bodycammod]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="[4.4,)"
+    ordering="AFTER"
+    side="BOTH"

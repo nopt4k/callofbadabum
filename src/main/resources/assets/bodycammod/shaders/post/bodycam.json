@@ -1,0 +1,43 @@
+{
+  "targets": [
+    "swap"
+  ],
+  "passes": [
+    {
+      "name": "bodycammod:bodycam",
+      "intarget": "minecraft:main",
+      "outtarget": "swap",
+      "uniforms": [
+        {
+          "name": "Distortion",
+          "values": [
+            0.22
+          ]
+        },
+        {
+          "name": "Chromatic",
+          "values": [
+            0.0032
+          ]
+        },
+        {
+          "name": "GrainAmount",
+          "values": [
+            0.045
+          ]
+        },
+        {
+          "name": "Vignette",
+          "values": [
+            0.42
+          ]
+        }
+      ]
+    },
+    {
+      "name": "blit",
+      "intarget": "swap",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "itemGroup.bodycammod.arsenal": "Bodycam: Тактический Арсенал",
+  "item.bodycammod.ak12": "АК-12 (5.45мм)",
+  "item.bodycammod.m4a1": "M4A1 SOPMOD (Глушитель)",
+  "item.bodycammod.scar_h": "FN SCAR-H (7.62мм)",
+  "item.bodycammod.glock19": "Glock 19 Tactical",
+  "item.bodycammod.m1911": "Colt M1911A1 (.45 ACP)",
+  "item.bodycammod.deagle": "Desert Eagle (.50 AE)",
+  "item.bodycammod.m870": "Remington 870 Tactical",
+  "item.bodycammod.benelli_m4": "Benelli M4 Super 90",
+  "item.bodycammod.saiga12": "Сайга-12К Тактическая",
+  "item.bodycammod.rpg7": "РПГ-7В2 (Гранатомёт)",
+  "item.bodycammod.ifak": "Аптечка IFAK (Бинт/Жгут)",
+  "item.bodycammod.field_medkit": "Полевая Военная Аптечка",
+  "entity.bodycammod.rpg_rocket": "Ракета ПГ-7В",
+  "key.categories.bodycammod": "Bodycam Арсенал",
+  "key.bodycammod.reload": "Перезарядка оружия",
+  "key.bodycammod.toggle_bodycam": "Вкл/Выкл объектив Бодикам",
+  "key.bodycammod.lean_left": "Наклон влево",
+  "key.bodycammod.lean_right": "Наклон вправо",
+  "key.bodycammod.ping": "Тактическая метка отряда (Пинг)"
+}
